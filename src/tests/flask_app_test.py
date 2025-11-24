@@ -5,7 +5,7 @@ import os
 # Add the src directory to the path so we can import app
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from app import app, warehouses, next_id
+from app import app, reset_warehouses, warehouses
 
 
 class TestFlaskApp(unittest.TestCase):
@@ -16,11 +16,8 @@ class TestFlaskApp(unittest.TestCase):
         self.app.config['WTF_CSRF_ENABLED'] = False
         self.client = self.app.test_client()
         
-        # Clear warehouses before each test
-        warehouses.clear()
-        # Reset next_id
-        import app as app_module
-        app_module.next_id = 1
+        # Reset warehouses before each test
+        reset_warehouses()
     
     def test_index_page_loads(self):
         """Test that index page loads successfully."""

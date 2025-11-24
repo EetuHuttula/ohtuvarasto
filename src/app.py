@@ -1,12 +1,20 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash
 from varasto import Varasto
 
 app = Flask(__name__)
-app.secret_key = 'dev-secret-key-change-in-production'
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
 
 # In-memory storage for warehouses
 warehouses = {}
 next_id = 1
+
+
+def reset_warehouses():
+    """Reset warehouse storage for testing purposes."""
+    global next_id
+    warehouses.clear()
+    next_id = 1
 
 
 @app.route('/')
