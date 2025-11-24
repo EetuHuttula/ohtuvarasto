@@ -22,7 +22,7 @@
             <tbody>
                 {% for id, warehouse in warehouses.items() %}
                     <tr>
-                        <td><strong>{{ warehouse.name }}</strong></td>
+                        <td><strong><a href="{{ url_for('warehouse_detail', warehouse_id=id) }}" style="color: #2c3e50; text-decoration: none;">{{ warehouse.name }}</a></strong></td>
                         <td>{{ "%.2f"|format(warehouse.varasto.saldo) }}</td>
                         <td>{{ "%.2f"|format(warehouse.varasto.tilavuus) }}</td>
                         <td>{{ "%.2f"|format(warehouse.varasto.paljonko_mahtuu()) }}</td>
